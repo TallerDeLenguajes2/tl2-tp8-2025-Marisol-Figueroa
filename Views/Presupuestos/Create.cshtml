@@ -1,0 +1,13 @@
+@model tl2_tp8_2025_Marisol_Figueroa.Models.Presupuesto
+
+<h2>Nuevo Presupuesto</h2>
+
+<form asp-action="Create" method="post">
+    <div class="form-group">
+        <label>Nombre del Destinatario</label>
+        <input asp-for="nombreDestinatario" class="form-control" />
+    </div>
+
+    <button type="submit" class="btn btn-success mt-2">Guardar</button>
+    <a asp-action="Index" class="btn btn-secondary mt-2">Cancelar</a>
+</form>

@@ -1,0 +1,30 @@
+@model tl2_tp8_2025_Marisol_Figueroa.Models.Presupuesto
+
+<h2>Detalle del Presupuesto</h2>
+
+<p><strong>ID:</strong> @Model.IdPresupuesto</p>
+<p><strong>Destinatario:</strong> @Model.nombreDestinatario</p>
+<p><strong>Fecha:</strong> @Model.FechaCreacion.ToShortDateString()</p>
+
+<h4>Productos</h4>
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Descripción</th>
+            <th>Precio</th>
+            <th>Cantidad</th>
+        </tr>
+    </thead>
+    <tbody>
+    @foreach (var det in Model.detalle)
+    {
+        <tr>
+            <td>@det.producto?.descripcion</td>
+            <td>@det.producto?.precio</td>
+            <td>@det.cantidad</td>
+        </tr>
+    }
+    </tbody>
+</table>
+
+<a asp-action="Index" class="btn btn-secondary">Volver</a>

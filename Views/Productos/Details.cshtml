@@ -1,0 +1,15 @@
+@model tl2_tp8_2025_Marisol_Figueroa.Models.Producto
+
+@{
+    ViewData["Title"] = "Detalle del Producto";
+}
+
+<h2>Detalle del Producto</h2>
+
+<div class="card p-3">
+    <p><strong>ID:</strong> @Model.idProducto</p>
+    <p><strong>Descripción:</strong> @Model.descripcion</p>
+    <p><strong>Precio:</strong> $@Model.precio</p>
+</div>
+
+<a class="btn btn-secondary mt-3" asp-action="Index">Volver</a>

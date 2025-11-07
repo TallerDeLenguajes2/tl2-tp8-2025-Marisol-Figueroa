@@ -1,0 +1,36 @@
+@model List<tl2_tp8_2025_Marisol_Figueroa.Models.Producto>
+
+
+@{
+    ViewData["Title"] = "Listado de Productos";
+}
+
+<h2 class="mb-3">Productos</h2>
+
+<a class="btn btn-primary mb-3" asp-action="Create">Nuevo Producto</a>
+
+<table class="table table-bordered table-striped">
+    <thead class="table-light">
+        <tr>
+            <th>ID</th>
+            <th>Descripción</th>
+            <th>Precio</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+    @foreach (var p in Model)
+    {
+        <tr>
+            <td>@p.idProducto</td>
+            <td>@p.descripcion</td>
+            <td>$@p.precio</td>
+            <td>
+                <a class="btn btn-info btn-sm" asp-action="Details" asp-route-id="@p.idProducto">Ver</a>
+                <a class="btn btn-warning btn-sm" asp-action="Edit" asp-route-id="@p.idProducto">Editar</a>
+                <a class="btn btn-danger btn-sm" asp-action="Delete" asp-route-id="@p.idProducto">Eliminar</a>
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>
