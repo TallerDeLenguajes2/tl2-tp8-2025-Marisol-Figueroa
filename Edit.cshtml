@@ -1,0 +1,22 @@
+@using ClaseMVC.ViewModels.PresupuestoViewModels
+@model EditarPresupuestoViewModel
+
+
+@{
+ ViewData["Title"] = "Editar Presupuesto";
+}
+<form asp-action="Edit">
+
+ <div class="form-group">
+ <label asp-for="nombreDestinatario" class="control-label"></label>
+ <input asp-for="nombreDestinatario" class="form-control" />
+ <span asp-validation-for="nombreDestinatario" class="text-danger"></span>
+ </div>
+
+ <div class="form-group mt-3">
+ <input type="submit" value="Crear" class="btn btn-primary" />
+ </div>
+</form>
+@section Scripts {
+ <partial name="_ValidationScriptsPartial" />
+}
