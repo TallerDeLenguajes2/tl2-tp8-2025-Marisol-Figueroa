@@ -1,34 +1,33 @@
-@using ClaseMVC.ViewModels.PresupuestoViewModels
-@model IEnumerable<ClaseMVC.ViewModels.PresupuestoViewModels.PresupuestoViewModel>
+@using ClaseMVC.ViewModels.ProductoViewModels
+@model IEnumerable<ClaseMVC.ViewModels.ProductoViewModels.ProductoViewModel>
 
-<h2>Presupuestos</h2>
+<h2>Lista de Productos</h2>
 
-<a asp-action="Create" class="btn btn-primary">Nuevo Presupuesto</a>
+<p>
+    <a asp-controller="Producto" asp-action="Create" class="btn btn-primary">Crear Nuevo Producto</a>
+</p>
 
-<table class="table table-striped mt-3">
+<table class="table">
     <thead>
         <tr>
-            <th>ID</th>
-            <th>Destinatario</th>
-            <th>Fecha</th>
-            <th>Monto</th>
+            <th hidden>Id</th>
+            <th>Precio</th>
+            <th>Stock</th>
             <th>Acciones</th>
         </tr>
     </thead>
     <tbody>
-    @foreach (var p in Model)
-    {
-        <tr>
-            <td>@p.IdPresupuesto</td>
-            <td>@p.nombreDestinatario</td>
-            <td>@p.FechaCreacion.ToShortDateString()</td>
-            <td>@p.MontoPresupuesto()</td>
-            <td>
-                <a asp-action="Details" asp-route-id="@p.IdPresupuesto">Detalles</a> |
-                <a asp-action="Edit" asp-route-id="@p.IdPresupuesto">Editar</a> |
-                <a asp-action="Delete" asp-route-id="@p.IdPresupuesto">Eliminar</a>
-            </td>
-        </tr>
-    }
+        @foreach (ProductoViewModel item in Model)
+        {
+            <tr>
+                <td hidden>@item.Id</td>
+                <td>@item.Descripcion</td>
+                <td>@item.Precio</td>
+                <td>
+                    <a asp-controller="Producto" asp-action="Edit" asp-route-id="@item.Id" class="btn btn-warning">Modificar</a>
+                    <a asp-controller="Producto" asp-action="Delete" asp-route-id="@item.Id" class="btn btn-danger" onclick="return confirm('¿Está seguro que desea eliminar este producto?');">Eliminar</a>
+                </td>
+            </tr>
+        }
     </tbody>
 </table>
